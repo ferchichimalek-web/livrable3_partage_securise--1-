@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Connexion</h1>
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <p><label>Utilisateur <input name="username" autocomplete="username" required></label></p>
+  <p><label>Mot de passe <input type="password" name="password" autocomplete="current-password" required></label></p>
+  <button>Connexion</button>
+</form>
+<p><a href="/register">Créer un compte</a></p>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Mes fichiers</h1>
+<table><tr><th>Id</th><th>Nom</th><th>Description</th><th>Actions</th></tr>
+{% for f in mine %}
+<tr><td>{{ f.id }}</td><td>{{ f.original_name }}</td><td>{{ f.description }}</td>
+<td><a href="/download/{{ f.id }}">Télécharger</a> <a href="/verify/{{ f.id }}">Vérifier</a>
+<form class="inline" method="post" action="/share/{{ f.id }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input name="username" placeholder="destinataire" required><button>Partager</button>
+</form></td></tr>
+{% endfor %}</table>
+<h2>Partagés avec moi</h2>
+<table><tr><th>Nom</th><th>Propriétaire</th><th>Actions</th></tr>
+{% for f in shared %}
+<tr><td>{{ f.original_name }}</td><td>{{ f.owner }}</td>
+<td><a href="/download/{{ f.id }}">Télécharger</a> <a href="/verify/{{ f.id }}">Vérifier</a></td></tr>
+{% endfor %}</table>
+{% endblock %}

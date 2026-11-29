@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Partage (VULNÉRABLE)</title></head>
+<body>
+<nav><a href="/">Fichiers</a> <a href="/upload">Déposer</a> <a href="/search">Rechercher</a>
+<a href="/certs">Certificat</a> <a href="/logs">Journal</a> <a href="/logout">Déconnexion</a></nav>
+{% if error %}<p>{{ error }}</p>{% endif %}
+{% block content %}{% endblock %}
+</body></html>

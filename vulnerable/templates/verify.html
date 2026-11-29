@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Vérification de {{ r.name }}</h1>
+<p>Propriétaire : {{ r.owner }}</p>
+<ul>
+  <li>Chiffré intact (AES-GCM) : {{ "oui" if r.gcm else "NON" }}</li>
+  <li>Empreinte SHA-256 identique : {{ "oui" if r.hash else "NON" }}</li>
+  <li>Signature RSA-PSS valide : {{ "oui" if r.sig else "NON" }}</li>
+  <li>Certificat : {{ r.cert_msg }}</li>
+</ul>
+{% endblock %}

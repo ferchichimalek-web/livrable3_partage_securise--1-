@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Déposer un fichier</h1>
+<form method="post" enctype="multipart/form-data">
+  <p><input type="file" name="file" accept=".pdf,.png,.jpg,.jpeg,.docx,.txt" required></p>
+  <p><label>Description <input name="description" maxlength="500"></label></p>
+  <button>Déposer</button>
+</form>
+<p>Formats : pdf, png, jpg, docx, txt. 5 Mo maximum.</p>
+{% endblock %}

@@ -1,0 +1,19 @@
+V1   BLOQUÉE  Cookie de session forgé avec la clé 'secret' | HTTP 302
+V2   BLOQUÉE  Cookie lisible par JavaScript (pas de HttpOnly) | HttpOnly présent
+V3   BLOQUÉE  Mot de passe haché sans sel | même mot de passe -> hachés différents
+V4   BLOQUÉE  Injection SQL à la connexion (alice' --) | HTTP 200, session refusée
+V5   BLOQUÉE  Fuite du message d'erreur SQL | message générique
+V6   BLOQUÉE  Force brute : 20 mots de passe d'affilée | 5/20 essais évalués
+V7   BLOQUÉE  Dépôt d'un fichier HTML malveillant | fichier refusé
+V8   BLOQUÉE  CSRF : partage envoyé sans jeton | requête rejetée
+V9   BLOQUÉE  IDOR : Eve télécharge le fichier d'Alice | HTTP 404
+V10  BLOQUÉE  Eve lit le journal d'Alice | contrat.pdf invisible
+V11  BLOQUÉE  Injection SQL dans la recherche (UNION sur users) | aucune donnée
+V12  BLOQUÉE  XSS réfléchi dans la recherche | script échappé
+V13  BLOQUÉE  Mode debug activé au lancement | lecture du code : debug=False
+V14  BLOQUÉE  Eve s'auto-partage le fichier d'Alice | refusé
+V15  BLOQUÉE  Eve consulte la vérification du fichier d'Alice | HTTP 404
+V16  BLOQUÉE  Nom d'utilisateur '../ca' : écrasement du certificat de la CA | ca.crt intact
+V17  BLOQUÉE  Cookie volé réutilisé après déconnexion | HTTP 302
+
+Bilan securise : 0 RÉUSSIE, 17 BLOQUÉE, 0 ERREUR

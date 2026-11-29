@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Mon certificat</h1>
+<p class="{{ 'ok' if ok else 'error' }}">{{ msg }}</p>
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <button>Émettre un nouveau certificat</button>
+  <button name="expired" value="1">Émettre un certificat expiré (démonstration)</button>
+</form>
+{% endblock %}

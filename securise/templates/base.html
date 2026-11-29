@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partage sécurisé</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+{% if session.username %}
+<nav>
+  <a href="/">Mes fichiers</a><a href="/upload">Déposer</a><a href="/search">Rechercher</a>
+  <a href="/certs">Certificat</a><a href="/logs">Journal</a>
+  <form class="inline" method="post" action="/logout">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button>Déconnexion ({{ session.username }})</button>
+  </form>
+</nav>
+{% endif %}
+{% for m in get_flashed_messages() %}<p><strong>{{ m }}</strong></p>{% endfor %}
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+{% block content %}{% endblock %}
+</body></html>

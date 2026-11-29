@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Recherche</h1>
+<form method="get"><input name="q" value="{{ q }}"><button>Chercher</button></form>
+<p>Résultats pour : {{ q|safe }}</p>
+<ul>{% for f in rows %}<li>{{ f.original_name }} ({{ f.owner }})</li>{% endfor %}</ul>
+{% endblock %}

@@ -1,0 +1,19 @@
+V1   RÉUSSIE  Cookie de session forgé avec la clé 'secret' | HTTP 200
+V2   RÉUSSIE  Cookie lisible par JavaScript (pas de HttpOnly) | HttpOnly absent
+V3   RÉUSSIE  Mot de passe haché sans sel | même mot de passe -> hachés identiques
+V4   RÉUSSIE  Injection SQL à la connexion (alice' --) | HTTP 302, session ouverte
+V5   RÉUSSIE  Fuite du message d'erreur SQL | erreur SQLite affichée
+V6   RÉUSSIE  Force brute : 20 mots de passe d'affilée | 20/20 essais évalués
+V7   RÉUSSIE  Dépôt d'un fichier HTML malveillant | fichier accepté
+V8   RÉUSSIE  CSRF : partage envoyé sans jeton | partage créé
+V9   RÉUSSIE  IDOR : Eve télécharge le fichier d'Alice | HTTP 200
+V10  RÉUSSIE  Eve lit le journal d'Alice | contrat.pdf visible
+V11  RÉUSSIE  Injection SQL dans la recherche (UNION sur users) | hachés extraits
+V12  RÉUSSIE  XSS réfléchi dans la recherche | script réfléchi tel quel
+V13  RÉUSSIE  Mode debug activé au lancement | lecture du code : debug=True
+V14  RÉUSSIE  Eve s'auto-partage le fichier d'Alice | partage créé
+V15  RÉUSSIE  Eve consulte la vérification du fichier d'Alice | HTTP 200
+V16  RÉUSSIE  Nom d'utilisateur '../ca' : écrasement du certificat de la CA | ca.crt écrasé
+V17  RÉUSSIE  Cookie volé réutilisé après déconnexion | HTTP 200
+
+Bilan vulnerable : 17 RÉUSSIE, 0 BLOQUÉE, 0 ERREUR

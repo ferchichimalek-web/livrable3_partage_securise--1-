@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Journal</h1>
+<table><tr><th>Date</th><th>Utilisateur</th><th>Action</th><th>Détail</th></tr>
+{% for l in rows %}<tr><td>{{ l.date }}</td><td>{{ l.username }}</td><td>{{ l.action }}</td><td>{{ l.detail }}</td></tr>{% endfor %}
+</table>
+{% endblock %}
